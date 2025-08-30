@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="create-sellers-table" author="system">
+        <createTable tableName="sellers">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="business_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="google_refresh_token" type="TEXT"/>
+            <column name="whatsapp_number" type="VARCHAR(15)"/>
+            <column name="google_user_id" type="VARCHAR(255)"/>
+            <column name="profile_picture_url" type="VARCHAR(500)"/>
+            <column name="is_active" type="BOOLEAN" defaultValue="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-catalogs-table" author="system">
+        <createTable tableName="catalogs">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="seller_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_catalog_seller" references="sellers(id)"/>
+            </column>
+            <column name="drive_file_id" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="file_type" type="VARCHAR(50)"/>
+            <column name="page_count" type="INTEGER"/>
+            <column name="file_size" type="BIGINT"/>
+            <column name="mime_type" type="VARCHAR(100)"/>
+            <column name="has_read_access" type="BOOLEAN" defaultValue="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="upload_date" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-share-codes-table" author="system">
+        <createTable tableName="share_codes">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="VARCHAR(6)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="catalog_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_share_code_catalog" references="catalogs(id)"/>
+            </column>
+            <column name="seller_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_share_code_seller" references="sellers(id)"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expires_at" type="TIMESTAMP"/>
+            <column name="max_views" type="INTEGER" defaultValue="100">
+                <constraints nullable="false"/>
+            </column>
+            <column name="view_count" type="INTEGER" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_active" type="BOOLEAN" defaultValue="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="whatsapp_share_link" type="TEXT"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-buyer-sessions-table" author="system">
+        <createTable tableName="buyer_sessions">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="session_token" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="share_code_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_buyer_session_share_code" references="share_codes(id)"/>
+            </column>
+            <column name="device_id" type="VARCHAR(100)"/>
+            <column name="buyer_phone" type="VARCHAR(15)"/>
+            <column name="ip_address" type="VARCHAR(45)"/>
+            <column name="user_agent" type="TEXT"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expires_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_accessed_at" type="TIMESTAMP"/>
+            <column name="is_active" type="BOOLEAN" defaultValue="true">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-access-logs-table" author="system">
+        <createTable tableName="access_logs">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="catalog_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_access_log_catalog" references="catalogs(id)"/>
+            </column>
+            <column name="share_code_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_access_log_share_code" references="share_codes(id)"/>
+            </column>
+            <column name="buyer_session_id" type="BIGINT">
+                <constraints foreignKeyName="fk_access_log_buyer_session" references="buyer_sessions(id)"/>
+            </column>
+            <column name="page_number" type="INTEGER"/>
+            <column name="action" type="VARCHAR(50)"/>
+            <column name="ip_address" type="VARCHAR(45)"/>
+            <column name="user_agent" type="TEXT"/>
+            <column name="device_id" type="VARCHAR(100)"/>
+            <column name="buyer_phone" type="VARCHAR(15)"/>
+            <column name="accessed_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

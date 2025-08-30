@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="create-performance-indexes" author="system">
+        <!-- Sellers table indexes -->
+        <createIndex indexName="idx_sellers_email" tableName="sellers">
+            <column name="email"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_sellers_google_user_id" tableName="sellers">
+            <column name="google_user_id"/>
+        </createIndex>
+
+        <!-- Catalogs table indexes -->
+        <createIndex indexName="idx_catalogs_seller_id" tableName="catalogs">
+            <column name="seller_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_catalogs_upload_date" tableName="catalogs">
+            <column name="upload_date"/>
+        </createIndex>
+
+        <!-- Share codes table indexes -->
+        <createIndex indexName="idx_share_codes_code" tableName="share_codes">
+            <column name="code"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_share_codes_seller_id" tableName="share_codes">
+            <column name="seller_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_share_codes_catalog_id" tableName="share_codes">
+            <column name="catalog_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_share_codes_expires_at" tableName="share_codes">
+            <column name="expires_at"/>
+        </createIndex>
+
+        <!-- Buyer sessions table indexes -->
+        <createIndex indexName="idx_buyer_sessions_session_token" tableName="buyer_sessions">
+            <column name="session_token"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_buyer_sessions_share_code_id" tableName="buyer_sessions">
+            <column name="share_code_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_buyer_sessions_expires_at" tableName="buyer_sessions">
+            <column name="expires_at"/>
+        </createIndex>
+
+        <!-- Access logs table indexes -->
+        <createIndex indexName="idx_access_logs_catalog_id" tableName="access_logs">
+            <column name="catalog_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_access_logs_share_code_id" tableName="access_logs">
+            <column name="share_code_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_access_logs_accessed_at" tableName="access_logs">
+            <column name="accessed_at"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_access_logs_buyer_session_id" tableName="access_logs">
+            <column name="buyer_session_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

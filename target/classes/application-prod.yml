@@ -1,0 +1,45 @@
+# Production environment configuration
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+    
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            redirect-uri: ${GOOGLE_REDIRECT_URI}
+
+# Logging for production
+logging:
+  level:
+    root: WARN
+    com.catalogshare: INFO
+    org.springframework.security: WARN
+  file:
+    name: /var/log/catalog-sharing/application.log
+
+# Google OAuth for production
+google:
+  oauth:
+    redirect-uri: ${GOOGLE_REDIRECT_URI}
+
+# Production specific settings
+server:
+  compression:
+    enabled: true
+  http2:
+    enabled: true
